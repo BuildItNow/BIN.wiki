@@ -120,7 +120,7 @@
 在js这边，我们需要对用户名和密码做一个合法性判断
 ``` javascript
 define(
-	["bin/core/naviPageView"],
+	["bin/core/pageView"],
 	function(Base, disUtil)
 	{
 		var Class = {};
