@@ -175,5 +175,18 @@ define(
 );
 ```
 
+# 修改Application.run函数
+``` javascript
+Class.run = function()
+{
+	Base.prototype.run.call(this);
+
+	console.log("Application.run");
+	bin.hudManager.showStatus("Hello BIN Framework");
+
+	bin.naviController.push("login/index");
+}
+```
+
 
 
