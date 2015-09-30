@@ -30,3 +30,4 @@ project<br/>
 * 将目录cd到web-server下面，运行_node server_命令启动node服务器
 * 打开Chrome，F12进入开发者模式，访问_localhost:8080_
 * 这个时候，会在页面顶部有两个按钮，这分别是BIN的两个测试按钮(黑色：调试窗口切换，绿色：模拟Android返回键)，在Console下会打印出启动信息
+![运行结果](http://www.bit-now.com/BINImages/0.jpg)
