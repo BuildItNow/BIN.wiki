@@ -18,7 +18,7 @@ BIN还提供了preGenHTML函数，在genHTML执行前调用。<br/>
 
 # 页面实例化
 在BIN里面，实例化View有两种方式：<br/>
-1. 框架自动实例化，通过bin.naviController进行页面跳转实现<br/>
+1. 框架自动实例化，在bin.naviController进行页面跳转时<br/>
 2. 通过new手动实例化<br/>
 这里主要针对第2种介绍。<br/>
 在new View(options)的时候options需要传递一个html文档或者element节点，html文档应该有一个根节点。
