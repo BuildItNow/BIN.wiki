@@ -1,6 +1,34 @@
 　　对于IOS开发，xib用来做界面设计，在ViewController做业务逻辑；对于Android开发，在xml里面做界面，业务逻辑通则在Activity或者Fragment里面；通过这些方式实现界面和业务进行分离。同样，BIN框架所采用的开发模式，也和IOS和Android开发类似。<br/>
 　　在Hello World里面，我们写了一个简单的页面，一个页面通常由HTML+JS两个文件完成，.HTML负责界面的设计,.JS负责业务逻辑的开发。.HTML部分包括HMTL结构和CSS效果，.JS部分则是BIN提供的类View，View其实是Controller的角色，类似IOS里的ViewController，Android里的Activity或者Fragment。<br/>
-　　在这个Demo，我们试着用BIN来做一个登陆界面。
+
+# 界面开发
+* 在HTML部分主要是静态界面，和通常的Web开发是一样的。
+* 在JS部分主要是动态界面，有代码来动态生成。在View里面，提供了genHTML函数，重写genHTML，将生成html文档或者element的代码放在这里面。
+
+# posGenHTML和asyncPosGenHTML
+应用开发里面，通常会有这样的需求：当UI初始化完成过后，需要执行一些动作。IOS里面有viewDidLoaded，Android里面有onCreate，BIN里面对应的则是posGenHTML。posGenHTML会在genHTML执行后调用，所以这个时候view对应的HMTL DOM树已经建立好。<br/>
+asyncPosGenHTML是posGenHTML的异步版本。在HTML里面，html,element刚被插入到DOM树里面，element的一些属性(比如:width,height,left,top,right,bottom...)并没有计算出来，要等到layout后才有；但是有些时候需要在初始化后就要读取这样的属性，posGenHTML是满足不了的，而asyncPosGenHTML则能很好的解决这个问题。<br/>
+BIN还提供了preGenHTML函数，在genHTML执行前调用。<br/>
+**注意：preGenHTML，genHTML，posGenHTML，asyncPosGenHTML只调用一次，在View初始化流程中调用。**
+
+# show、hide和remove
+如字面意思，显示、隐藏、移除view。分别对应onShow,onHide,onRemove函数，通常只需要在onShow,onHide,onRemove中添加自己的逻辑。<br/>
+**注意：onShow和onHide会被多次调用。**<br/>
+**注意：remove会将view从DOM树中移除。**
+
+# 页面实例化
+在BIN里面，实例化View有两种方式：<br/>
+1. 框架自动实例化，通过bin.naviController进行页面跳转实现<br/>
+2. 通过new手动实例化<br/>
+这里主要针对第2种介绍。<br/>
+在new View(options)的时候options需要传递一个html文档或者element节点，html文档应该有一个根节点。
+``` javascript
+// 通过HTML文档实例化一个View
+new View({html:"<div style='height:4rem;width:100%;background-color:green;'>Some other html part</div>"});
+
+// 通过JQuery节点或者DOM节点实例化一个View
+new View({elem:$("#elementID")});			
+```
 
 # 创建文件
 * 在web-app目录下创建login目录
@@ -187,6 +215,5 @@ Class.run = function()
 	bin.naviController.push("login/index");
 }
 ```
-
 
 
