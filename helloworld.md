@@ -86,10 +86,11 @@ Class.run = function()
 }
 ```
 * F5刷新浏览器 <br/>
-
+![运行结果](http://www.bit-now.com/BINImages/1.jpg)
 # 说明
 在使用BIN框架开始应用开发时，需要定义自己的Application类，主要完成应用的初始化和指定第一个页面。除此之外Application提供了对于原生的一些事件，比如应用进程Pause，Resume。Application从Backbone.Events继承下来，因此可以在Applicaiton上注册和监听一些全局事件。<br/>
 在这个Demo里面，我们涉及到了BIN的配置和View的开发，这些内容会在后面做详细讨论。
-
+# [RequireJS](http://www.requirejs.cn/)
+JS模块管理和加载，BIN使用的RequireJS库，在Application类中使用define以及后面会遇到的require请查看[RequireJS](http://www.requirejs.cn/)文档
 
 
