@@ -29,13 +29,13 @@ new View({html:"<div style='height:4rem;width:100%;background-color:green;'>Some
 // 通过JQuery节点或者DOM节点实例化一个View
 new View({elem:$("#elementID")});			
 ```
+下面通过一个例子来说明上面的函数接口：
 
 # 创建文件
-* 在web-app目录下创建login目录
-* 在login目录创建index.html和index.js文件
+* 在web-app目录下创建pageDemo目录
+* 在pageDemo目录创建index.html和index.js文件
 
-# .HTML界面开发
-登陆界面，通常需要用户名和密码的输入框，然后一个登陆按钮。我们把这一块称为input-block，所以用一个div来表示。然后用户名和密码是类似的输入项，所以这一块称为input-item-block。最后登陆按钮，我们简单处理一下。所以HTML代码如下：
+# .HTML文件创建静态UI
 ``` html
 <div id="loginView" class="bin-page">
 	<style>
@@ -144,7 +144,7 @@ new View({elem:$("#elementID")});
     </div>
 </div>
 ```
-# .JS逻辑开发
+# 在.JS创建动态UI，做页面初始化动作
 在js这边，我们需要对用户名和密码做一个合法性判断
 ``` javascript
 define(
